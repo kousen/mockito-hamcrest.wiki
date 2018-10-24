@@ -1,0 +1,138 @@
+== Mockito and the Hamcrest Matchers
+
+O'Reilly Media course for https://www.safaribooksonline.com[Safari Books Online]
+
+Ken Kousen +
+ken.kousen@kousenit.com +
+https://www.kousenit.com +
+https://twitter.com/kenkousen[@kenkousen]
+
+This document is for notes that come up during class. It's also an easy way to share code and other materials.
+
+_GitHub repository_:  https://github.com/kousen/mockito-hamcrest
+
+After cloning the repository, open a command prompt and type:
+
+`> gradlew build`
+
+(NOTE: use `./gradlew` on Un*x based systems)
+
+This will download the gradle wrapper and store it under `~/.gradle/wrapper/dists`
+
+=== To import into an IDE
+
+IntelliJ IDEA:: Import the build.gradle file
+
+Eclipse (and Eclipse-based tools)::
+
+. `gradlew cleanEclipse eclipse`
+. File -> Import… -> Existing Projects Into Workspace
+. Navigate to the root of the project and say OK
+
+When you run `gradlew build`, the output test report is under `<project>/build/reports/tests/test/index.html`. Open that file in browser,
+
+
+=== To set up a proxy for Gradle:
+
+https://docs.gradle.org/current/userguide/build_environment.html#sec:accessing_the_web_via_a_proxy
+
+Create a file called `gradle.properties` in either the root of the project or in the `~/.gradle folder` (you may have to create that folder)
+
+Inside that file, add:
+
+[source,gradle]
+----
+systemProp.http.proxyHost=www.somehost.org
+systemProp.http.proxyPort=8080
+systemProp.http.proxyUser=userid
+systemProp.http.proxyPassword=password
+systemProp.http.nonProxyHosts=*.nonproxyrepos.com|localhost
+
+systemProp.https.proxyHost=www.somehost.org
+systemProp.https.proxyPort=8080
+systemProp.https.proxyUser=userid
+systemProp.https.proxyPassword=password
+systemProp.https.nonProxyHosts=*.nonproxyrepos.com|localhost
+----
+
+=== Hamcrest Matchers
+
+- Home page: http://hamcrest.org
+- Java implementation: http://hamcrest.org/JavaHamcrest/
+- JavaDocs: http://hamcrest.org/JavaHamcrest/javadoc/ 
+- Tutorial: https://code.google.com/archive/p/hamcrest/wikis/Tutorial.wiki
+- Mailing list: https://groups.google.com/forum/?fromgroups#!forum/hamcrest-java
+- Source code: https://github.com/hamcrest/JavaHamcrest
+
+Gradle:
+
+[source,gradle]
+----
+dependencies {
+   	testImplementation 'junit:junit:4.12'
+	// JUnit 4 includes hamcrest-core 1.3 as transitive dep
+	testImplementation 'org.hamcrest:hamcrest-library:1.3'
+}
+----
+
+Maven:
+
+[source,xml]
+----
+<dependency>
+	<groupId>org.hamcrest</groupId>
+	<artifactId>hamcrest-library</artifactId>
+	<version>1.3</version>
+	<scope>test</scope>
+</dependency>
+----
+
+=== Mockito
+
+- Home page: http://site.mockito.org/ (redirects from mockito.org)
+- JavaDocs: http://javadoc.io/page/org.mockito/mockito-core/latest/org/mockito/Mockito.html
+- Release Notes: https://github.com/mockito/mockito/blob/release/2.x/doc/release-notes/official.md
+- FAQ: https://github.com/mockito/mockito/wiki/FAQ 
+- Mailing list: http://groups.google.com/group/mockito 
+
+Gradle:
+
+[source,gradle]
+----
+repositories {
+	jcenter()
+}
+dependencies {
+	testImplementation 'org.mockito:mockito-core:2.23.0'
+}
+----
+
+A unit test is supposed to test a single part of a system in isolation. We can generate mocks or stubs for the dependent objects (collaborators).
+
+We may have a service object that does business logic, but it depends on external classes, like a repository to retrieve data.
+
+The advantage to generating the mock is that you don't have to manually implement all the methods when you're only interested in a single one.
+
+A _stub_ is an object that returns specified (hard-wired) values for a given method call.
+
+A _mock_ also checks the _protocol_, i.e., it can verify that methods in the mocked object were invoked the proper number of times in the proper order.
+
+== References
+
+- *Mocks Aren't Stubs* (blog post), https://martinfowler.com/articles/mocksArentStubs.html, by Martin Fowler
+
+- *Spring Boot: Unit Testing and Mocking with Mockito and JUnit*, http://www.springboottutorial.com/spring-boot-unit-testing-and-mocking-with-mockito-and-junit (Note: uses Maven)
+
+- *Modern Java Recipes* (book)
+https://www.safaribooksonline.com/library/view/modern-java-recipes/9781491973165/
+
+- *Gradle Recipes for Android* (book)
+https://www.safaribooksonline.com/library/view/gradle-recipes-for/9781491947272/
+
+- *Making Java Groovy* (book)
+https://www.safaribooksonline.com/library/view/making-java-groovy/9781935182948/
+
+
+https://www.safaribooksonline.com/search/?query=kousen&extended_publisher_data=true&highlight=true&is_academic_institution_account=false&source=user&include_assessments=false&include_case_studies=true&include_courses=true&include_orioles=true&include_playlists=true&formats=live%20online%20training&sort=relevance[My current list of training courses]
+
+https://www.safaribooksonline.com/search/?query=kousen&extended_publisher_data=true&highlight=true&is_academic_institution_account=false&source=user&include_assessments=false&include_case_studies=true&include_courses=true&include_orioles=true&include_playlists=true&formats=video&sort=relevance[My current video courses]
