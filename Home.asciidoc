@@ -26,7 +26,7 @@ IntelliJ IDEA:: Import the build.gradle file
 Eclipse (and Eclipse-based tools)::
 
 . `gradlew cleanEclipse eclipse`
-. File -> Import… -> Existing Projects Into Workspace
+. File -> Import… -> General -> Existing Projects Into Workspace
 . Navigate to the root of the project and say OK
 
 When you run `gradlew build`, the output test report is under `<project>/build/reports/tests/test/index.html`. Open that file in browser,
