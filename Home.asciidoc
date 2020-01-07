@@ -123,6 +123,9 @@ A _mock_ also checks the _protocol_, i.e., it can verify that methods in the moc
 
 - *Spring Boot: Unit Testing and Mocking with Mockito and JUnit*, http://www.springboottutorial.com/spring-boot-unit-testing-and-mocking-with-mockito-and-junit (Note: uses Maven)
 
+- *Kotlin Cookbook* (book)
+https://learning.oreilly.com/library/view/kotlin-cookbook/9781492046660/
+
 - *Modern Java Recipes* (book)
 https://www.safaribooksonline.com/library/view/modern-java-recipes/9781491973165/
 
